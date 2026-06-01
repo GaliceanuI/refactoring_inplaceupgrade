@@ -1,0 +1,7 @@
+[uplifthosts]
+hostname1
+hostname2
+hostname3
+
+[uplifthosts:vars]
+target_version=9.4

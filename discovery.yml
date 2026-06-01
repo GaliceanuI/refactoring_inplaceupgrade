@@ -1,0 +1,9 @@
+---
+- name: "Run In-place Discovery."
+  hosts: uplifthosts
+  gather_facts: true
+  become: false
+  roles:
+    - rhel-selinux
+    - rhel-discovery8
+...

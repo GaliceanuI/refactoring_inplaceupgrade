@@ -1,0 +1,42 @@
+---
+
+- name: "InPlace Upgrade RHEL7 to RHEL8"
+  hosts: uplifthosts 
+  gather_facts: false
+  max_fail_percentage: 0
+  become: false
+### Not applicable at the moment ###
+#  vars_prompt:
+#   - name: username
+#     prompt: "Enter username to be used for satellite login"
+#     private: no
+#
+#   - name: password
+#     prompt: "Enter password for the mentioned user"
+#     private: yes
+#####################################
+#Commented roles will not be applicable anymore.
+  roles:
+          #    - satellite-changes  
+    - rhel-selinux 
+    - maintenance
+      #    - rhel-vmwaretools
+    - rhel-vol
+    - rhel-versionlock
+      #    - rhel-mailcleanup
+      #    - rhel-cleanup-sudoers 
+    - rhel-nfs
+      #    - rhel-usr
+    - rhel-inplace-upgrade
+    - rhel-postupgrade-clean
+      #    - rhel-ansible-roles
+    - rhel-update
+    - rhel-firmware
+    - rhel-fs_migration
+    - rhel-grub2
+      #    - rhel-puppet
+      #- rhel-ctm -- To be reviwed
+    - rhel-remove-networker
+    - rhel-postupgrade
+...
+
